@@ -31,6 +31,11 @@ use the editor.
 
 ## Linting
 
+## Website architecture
+
+- Use TanStack Start with semantic CSS tokens and lightweight React interactions; this keeps the training company brochure fast and server-rendered.
+- Store website imagery as Lovable asset pointers rather than binary repository files, keeping source delivery lightweight.
+
 The `lint` script runs Oxlint with the rules in `oxlint.config.ts`.
 Run it after changing code and fix each finding in the code: do not disable a
 rule, add an ignore or add a cast. Fix type errors first.
