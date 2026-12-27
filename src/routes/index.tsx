@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Check, CheckCheck, ChevronDown, Globe2, GraduationCap, Heart, Laptop, Leaf, Menu, MessageCircle, Sparkles, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import learningImage from "@/assets/learning.asset.json";
+import { VisitSection } from "@/components/visit-section";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -34,6 +35,7 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [finderOpen, setFinderOpen] = useState(false);
+  const [comparisonOpen, setComparisonOpen] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => { setReady(true); }, []);
 
@@ -43,11 +45,11 @@ function Index() {
       <header className="site-header" id="top">
         <div className="container header-inner">
           <a href="#top" className="brand" aria-label="Selam Learning home"><span className="brand-icon"><BookOpen size={25} strokeWidth={1.6} /></span><span>selam<span className="brand-sub">LEARNING</span></span></a>
-          <nav className="desktop-nav" aria-label="Main navigation"><a href="#courses">Our courses</a><a href="#about">Why Selam</a><a href="#journey">How it works</a><a href="#faq">FAQs</a></nav>
+          <nav className="desktop-nav" aria-label="Main navigation"><a href="#courses">Our courses</a><a href="#about">Why Selam</a><a href="#journey">How it works</a><a href="#faq">FAQs</a><a href="#visit">Find us</a></nav>
           <button className="button button-small header-cta" onClick={() => setFinderOpen(true)}>Start your journey <ArrowUpRight size={16} /></button>
           <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
-        {menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{[{ href: "#courses", text: "Our courses" }, { href: "#about", text: "Why Selam" }, { href: "#journey", text: "How it works" }, { href: "#faq", text: "FAQs" }].map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.text}<ArrowUpRight size={16} /></a>)}<button className="button" onClick={() => { setMenuOpen(false); setFinderOpen(true); }}>Start your journey <ArrowRight size={16} /></button></nav>}
+        {menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{[{ href: "#courses", text: "Our courses" }, { href: "#about", text: "Why Selam" }, { href: "#journey", text: "How it works" }, { href: "#faq", text: "FAQs" }, { href: "#visit", text: "Find us" }].map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.text}<ArrowUpRight size={16} /></a>)}<button className="button" onClick={() => { setMenuOpen(false); setFinderOpen(true); }}>Start your journey <ArrowRight size={16} /></button></nav>}
       </header>
 
       <main id="main">
@@ -75,6 +77,7 @@ function Index() {
             <div className="course-art"><span className="art-orbit orbit-one" /><span className="art-orbit orbit-two" />{course.id === "computer" ? <div className="computer-illustration"><Laptop size={116} strokeWidth={1} /><span><CheckCheck size={23} /></span></div> : <span className="course-symbol">{course.symbol}</span>}<span className="art-label">{course.id === "geez" ? "A LANGUAGE. A LEGACY." : course.id === "english" ? "YOUR VOICE, WITHOUT LIMITS." : "CONFIDENCE, ONE CLICK AT A TIME."}</span><span className="art-corner"><course.icon size={20} /></span></div>
             <div className="course-body"><span className="course-category">{course.label}</span><h3>{course.title}</h3><p className="course-subtitle">{course.subtitle}</p><p className="course-description">{course.description}</p><div className="course-bottom"><span><span className="level-dot" /> Beginner friendly</span><button className="course-link" onClick={() => setSelectedCourse(course)} aria-label={`Explore ${course.title}`}>Explore course <ArrowUpRight size={17} /></button></div></div>
           </article>)}</div>
+          <div className="compare-prompt"><p>Not sure which path to take?</p><button className="text-link" onClick={() => setComparisonOpen(true)}>Compare all courses <ArrowRight size={18} /></button></div>
         </section>
 
         <section className="about-section" id="about" aria-labelledby="about-title"><div className="container about-grid"><div className="about-intro"><span className="eyebrow">MORE THAN A CLASSROOM</span><h2 id="about-title">Learning feels better<br />when you <em>belong.</em></h2><p>Selam means peace. And that’s how we believe learning should feel — welcoming, encouraging, and full of possibility.</p><p>We bring language, heritage, and practical skills together to help you take your next step with confidence.</p><a className="text-link" href="#journey">A simple way to get started <ArrowRight size={18} /></a></div><div className="value-grid"><div className="value"><span><Heart /></span><h3>People first</h3><p>A friendly approach that makes room for questions, practice, and progress.</p></div><div className="value"><span><Leaf /></span><h3>Start where you are</h3><p>Build from the basics. You don’t have to know it all to begin.</p></div><div className="value"><span><Globe2 /></span><h3>Rooted & forward-looking</h3><p>Celebrate a rich heritage while developing skills for the world today.</p></div><div className="value"><span><CheckCheck /></span><h3>Learning for real life</h3><p>Useful knowledge you can carry into your everyday conversations and tasks.</p></div></div></div></section>
@@ -83,6 +86,7 @@ function Index() {
 
         <section className="faq-section container" id="faq" aria-labelledby="faq-title"><div><span className="eyebrow">A FEW THINGS YOU MIGHT BE WONDERING</span><h2 id="faq-title">Good questions.<br />Simple answers.</h2><p>A little clarity before you take your next step.</p></div><div className="faq-list">{faqs.map(faq => <details key={faq.question}><summary>{faq.question}<ChevronDown size={19} /></summary><p>{faq.answer}</p></details>)}</div></section>
 
+        <VisitSection />
         <section className="closing container"><div className="closing-pattern" aria-hidden="true">ሀ ለ ሐ<br />መ ሠ ረ</div><span className="eyebrow">THE BEST TIME TO BEGIN IS YOUR OWN.</span><h2>Your next chapter is waiting.</h2><p>A language. A new skill. A little more confidence.<br />Let’s find the right place for you to start.</p><button className="button button-light" onClick={() => setFinderOpen(true)}>Find my course <ArrowUpRight size={18} /></button><Leaf className="closing-leaf" size={130} strokeWidth={0.6} aria-hidden="true" /></section>
       </main>
 
@@ -90,7 +94,8 @@ function Index() {
 
       {ready && <span className="sr-only" data-testid="website-ready">Website ready</span>}
       <Dialog open={finderOpen} onOpenChange={setFinderOpen}><DialogContent className="course-dialog"><span className="dialog-eyebrow"><Sparkles size={18} /> YOUR NEXT CHAPTER</span><DialogTitle className="dialog-title">What would you like to learn?</DialogTitle><DialogDescription>Choose what interests you to explore the course outline. You don’t need any experience to take a look.</DialogDescription><div className="finder-options">{courses.map(course => <button key={course.id} onClick={() => { setFinderOpen(false); setSelectedCourse(course); }}><span className={`finder-icon ${course.style}`}><course.icon size={23} /></span><span><strong>{course.title}</strong><small>{course.subtitle}</small></span><ArrowUpRight size={20} /></button>)}</div></DialogContent></Dialog>
-      <Dialog open={selectedCourse !== null} onOpenChange={open => { if (!open) setSelectedCourse(null); }}><DialogContent className="course-dialog">{selectedCourse && <><span className="dialog-eyebrow"><selectedCourse.icon size={20} /> {selectedCourse.label}</span><DialogTitle className="dialog-title">{selectedCourse.title}</DialogTitle><DialogDescription>{selectedCourse.description}</DialogDescription><h4 className="outline-title">Your learning path</h4><ul className="topic-list">{selectedCourse.topics.map(topic => <li key={topic}><Check size={17} />{topic}</li>)}</ul><div className="course-outcome"><strong>A step toward confidence</strong><p>{selectedCourse.outcome}</p></div><p className="schedule-note">Course outline preview. Fees, schedules, locations, and registration details are not yet published.</p><button className="button" onClick={() => { setSelectedCourse(null); setFinderOpen(true); }}>Compare our courses <ArrowRight size={18} /></button></>}</DialogContent></Dialog>
+      <Dialog open={selectedCourse !== null} onOpenChange={open => { if (!open) setSelectedCourse(null); }}><DialogContent className="course-dialog">{selectedCourse && <><span className="dialog-eyebrow"><selectedCourse.icon size={20} /> {selectedCourse.label}</span><DialogTitle className="dialog-title">{selectedCourse.title}</DialogTitle><DialogDescription>{selectedCourse.description}</DialogDescription><h4 className="outline-title">Your learning path</h4><ul className="topic-list">{selectedCourse.topics.map(topic => <li key={topic}><Check size={17} />{topic}</li>)}</ul><div className="course-outcome"><strong>A step toward confidence</strong><p>{selectedCourse.outcome}</p></div><p className="schedule-note">Course outline preview. Fees, schedules, locations, and registration details are not yet published.</p><button className="button" onClick={() => { setSelectedCourse(null); setComparisonOpen(true); }}>Compare our courses <ArrowRight size={18} /></button></>}</DialogContent></Dialog>
+      <Dialog open={comparisonOpen} onOpenChange={setComparisonOpen}><DialogContent className="course-dialog comparison-dialog"><span className="dialog-eyebrow"><BookOpen size={19} /> FIND YOUR FIT</span><DialogTitle className="dialog-title">Compare our learning paths</DialogTitle><DialogDescription>See the focus, learning topics, and goals together. All three outlines begin with the basics.</DialogDescription><div className="comparison-grid">{courses.map(course => <article className={`comparison-card ${course.style}`} key={course.id}><span className="finder-icon"><course.icon size={23} /></span><h3>{course.title}</h3><p className="comparison-focus">{course.subtitle}</p><h4>What you’ll explore</h4><ul>{course.topics.map(topic => <li key={topic}>{topic}</li>)}</ul><h4>Your next step</h4><p>{course.outcome}</p><button className="button" onClick={() => { setComparisonOpen(false); setSelectedCourse(course); }} aria-label={`View ${course.title} outline`}>View outline <ArrowUpRight size={16} /></button></article>)}</div><p className="schedule-note">These are suggested course outlines. Confirmed fees, schedules, and registration details are still awaiting publication.</p></DialogContent></Dialog>
     </>
   );
 }
